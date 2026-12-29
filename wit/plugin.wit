@@ -1,0 +1,29 @@
+package craft:plugin@0.2.0;
+interface types { type json = string;
+    record command-failure { command: string, reason: string }
+    record field-failure { field: string, reason: string }
+    variant plugin-error {
+        permission-denied(string),
+        command-failed(command-failure),
+        limit-exceeded(string),
+        invalid-manifest(field-failure),
+        invalid-input(field-failure),
+        trap(string),
+        cancelled,
+        // The input is valid, but this plugin does not handle it: a file it can open in general
+        // but not this one (no solids, a newer file version, a feature it does not convert), or
+        // an option value it does not offer. The text says what it does not support, in the
+        // user's words. Use `invalid-input` for input that is broken.
+        unsupported(string),
+    }
+}
+// The app's command surface: the same commands, inputs and results its MCP clients get.
+interface commands {
+    use types.{json, plugin-error};
+    run: func(command: string, args: json) -> result<json, plugin-error>;
+}
+interface entry {
+    use types.{json, plugin-error};
+    execute: func(entry: string, params: json) -> result<json, plugin-error>;
+}
+world command-plugin { import commands; export entry; }

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340" role="img">
+<title>Řez drážkou a nastavení řezu</title>
+<defs><pattern id="h" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 13 13 0" stroke="#becdd9"/></pattern></defs>
+<rect width="1040" height="340" rx="18" fill="#eef4f8"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#122d46">
+<text x="34" y="46" font-weight="700" font-size="24">Řez drážkou</text>
+<text x="600" y="44" font-size="16" text-anchor="end" fill="#456582">mm</text>
+<path d="M36 162 H316 V246 H372 V162 H512 V298 H36" fill="#d2e0eb"/>
+<path d="M36 162 H316 V246 H372 V162 H512 V298 H36" fill="url(#h)" stroke="#223f57" stroke-width="3"/>
+<path d="M316 162 H372 V246 H316 Z" fill="#20a7ed" opacity=".22"/>
+<path d="M316 162 V246 H372 V162" stroke="#007bc4" stroke-width="4" fill="none"/>
+<g stroke="#356482" stroke-width="1.5" fill="none">
+<path d="M316 152 V72 M372 152 V72 M512 152 V72 M316 106 H512 M383 246 H585 M524 162 H585 M562 162 V246"/>
+<path d="M310 112 l12 -12 M366 112 l12 -12 M506 112 l12 -12 M556 168 l12 -12 M556 252 l12 -12" stroke-width="3"/>
+</g>
+<g fill="#036bb1" font-size="24" font-weight="700" text-anchor="middle">
+<text x="344" y="93">2</text><text x="442" y="93">5</text><text x="584" y="212">3</text>
+</g>
+<circle cx="512" cy="162" r="6" fill="#eb762f"/>
+<path d="M512 162 L470 136 H194" fill="none" stroke="#c96028" stroke-width="2"/>
+<text x="36" y="142" fill="#a04419" font-size="18" font-weight="600">Vybraná hrana</text>
+<rect x="636" y="20" width="384" height="300" rx="12" fill="#122d46"/>
+<g fill="#fff" font-size="20">
+<text x="666" y="62" font-weight="700">Osazení z hrany</text>
+<path d="M666 83 H989 M666 246 H989" stroke="#56758f"/>
+<text x="666" y="118">Odečíst</text>
+<rect x="960" y="99" width="25" height="25" rx="5" fill="#199fe1"/><path d="M965 111 l5 5 10 -11" stroke="white" fill="none" stroke-width="3"/>
+<text x="666" y="155">Šířka</text>
+<text x="666" y="192">Výška / hloubka</text>
+<text x="666" y="229">Odsazení</text>
+<text x="666" y="286" fill="#b9d6ec">Od → Do</text>
+<g text-anchor="end" fill="#87d7ff" font-weight="600">
+<text x="985" y="155">2 mm</text><text x="985" y="192">3 mm</text><text x="985" y="229">5 mm</text>
+<text x="985" y="286">0 – 0</text></g></g></g></svg>

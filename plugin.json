@@ -1,0 +1,214 @@
+{
+  "id": "osazeni",
+  "name": "Edge Extrude · Osazení z hrany",
+  "version": "4.0.0",
+  "description": "Add or cut a parametric rim, groove, sector or strip from a solid edge. English and Czech commands.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "runtime": {
+    "module": "osazeni.wasm",
+    "commands": [
+      "select.set",
+      "selection.get",
+      "sketch.create",
+      "sketch.project",
+      "sketch.line",
+      "sketch.dimension",
+      "sketch.offset",
+      "sketch.construction",
+      "sketch.arc.center_point",
+      "sketch.constraint.coincident",
+      "sketch.constraint.equal",
+      "sketch.constraint.fix",
+      "sketch.solve",
+      "sketch.finish",
+      "solid.extrude",
+      "inspect.measure",
+      "inspect.classify_points"
+    ],
+    "entries": [
+      {
+        "name": "extrude",
+        "effect": "edit",
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Edge Extrude"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "edge": {
+              "type": "array",
+              "title": "Edge",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "edge"
+                ]
+              }
+            },
+            "cut": {
+              "type": "boolean",
+              "title": "Cut",
+              "default": false
+            },
+            "width": {
+              "type": "number",
+              "title": "Width",
+              "default": 2,
+              "minimum": 0.001,
+              "unit": "mm"
+            },
+            "height": {
+              "type": "number",
+              "title": "Height / depth",
+              "default": 3,
+              "minimum": 0.001,
+              "unit": "mm"
+            },
+            "offset": {
+              "type": "number",
+              "title": "Offset",
+              "default": 0,
+              "unit": "mm"
+            },
+            "reverse": {
+              "type": "boolean",
+              "title": "Reverse extrusion",
+              "default": false
+            },
+            "face": {
+              "type": "array",
+              "title": "Planar face (optional)",
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "flip": {
+              "type": "boolean",
+              "title": "Flip strip side",
+              "default": false
+            },
+            "span": {
+              "type": "string",
+              "default": "0 – 0",
+              "title": "Start → End (mm / °)",
+              "x-solidcraft-section": "Range · 0 = end of edge",
+              "x-solidcraft-section-open": false,
+              "description": "Example 5 – 25. A zero on the right means the end of the edge."
+            }
+          },
+          "required": [
+            "edge"
+          ],
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/rim.svg"
+        }
+      },
+      {
+        "name": "osazeni",
+        "effect": "edit",
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Osazení z hrany"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "edge": {
+              "type": "array",
+              "title": "Hrana",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "edge"
+                ]
+              }
+            },
+            "cut": {
+              "type": "boolean",
+              "title": "Odečíst",
+              "default": false
+            },
+            "width": {
+              "type": "number",
+              "title": "Šířka",
+              "default": 2,
+              "minimum": 0.001,
+              "unit": "mm"
+            },
+            "height": {
+              "type": "number",
+              "title": "Výška / hloubka",
+              "default": 3,
+              "minimum": 0.001,
+              "unit": "mm"
+            },
+            "offset": {
+              "type": "number",
+              "title": "Odsazení",
+              "default": 0,
+              "unit": "mm"
+            },
+            "reverse": {
+              "type": "boolean",
+              "title": "Obrátit vysunutí",
+              "default": false
+            },
+            "face": {
+              "type": "array",
+              "title": "Rovinná stěna (volitelná)",
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "flip": {
+              "type": "boolean",
+              "title": "Opačná strana úsečky",
+              "default": false
+            },
+            "span": {
+              "type": "string",
+              "default": "0 – 0",
+              "title": "Od → Do (mm / °)",
+              "x-solidcraft-section": "Rozsah · 0 = konec hrany",
+              "x-solidcraft-section-open": false,
+              "description": "Příklad 5 – 25. Nula vpravo znamená konec hrany."
+            }
+          },
+          "required": [
+            "edge"
+          ],
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/rim.svg"
+        }
+      }
+    ],
+    "limits": {
+      "fuel": 10000000,
+      "memory_mib": 32,
+      "deadline_ms": 5000
+    }
+  }
+}

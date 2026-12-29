@@ -1,0 +1,7 @@
+/dist/
+/target/
+*.pyc
+__pycache__/
+.ruff_cache/
+.DS_Store
+Thumbs.db
