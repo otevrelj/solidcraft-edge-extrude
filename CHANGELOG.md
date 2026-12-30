@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.2
+
+- Removed Reverse extrusion and Flip strip side from both dialogs. Select an adjacent planar face to orient a strip.
+
+## 4.0.1
+
+- Straight strips now default to the inside of the selected planar face, including side walls. Flip strip side reverses that choice.
+
 ## 4.0.0
 
 - English and Czech commands in one SolidCraft package, with a custom theme-aware icon.

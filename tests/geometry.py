@@ -1,3 +1,4 @@
+import json
 import math
 import sys
 from math import pi
@@ -7,6 +8,13 @@ from client import SC
 
 entry = sys.argv[1] if len(sys.argv) > 1 else "extrude"
 path = str(Path(__file__).resolve().parents[1] / "dist" / "osazeni")
+
+
+manifest = json.loads((Path(path) / "plugin.json").read_text(encoding="utf-8"))
+for command in manifest["runtime"]["entries"]:
+    fields = command["input_schema"]["properties"]
+    assert not {"flip", "reverse"}.intersection(fields)
+    assert list(fields)[-2:] == ["face", "span"]
 
 
 def new():
@@ -145,3 +153,28 @@ for rad in [25, 16, 20]:
         pi * (rad**2 * 10 + (4 * rad - 4) * 3 * 0.75 - (2 * rad - 1) * 240 / 360),
     )
 s.close()
+
+# Switch the same upper edge between top and side without manually flipping.
+for face_index, cut, span, offset, probe in [
+    (4, False, "0 - 0", 0, [25, 20, 9]),
+    (0, False, "0 - 0", 0, [23, 20, 11]),
+    (4, True, "5 - 35", 0, [23, 20, 9]),
+    (4, False, "0 - 0", 1, [25, 20, 8]),
+]:
+    s = new()
+    s.cmd("solid.box", length=24, width=40, height=10)
+    f = next(f for f in s.call("body_topology", body="Body1")["faces"]
+             if f["index"] == face_index)
+    apply(i=2, face=[dict(type="face", body="Body1", index=face_index, point=f["point"])],
+          cut=cut, span=span, offset=offset)
+    points = [probe]
+    if cut:
+        points.append([23, 2, 9])
+    hits = s.cmd("inspect.classify_points", body="Body1", points=points)["results"]
+    assert hits[0]["class"] == ("outside" if cut else "inside"), hits
+    if cut:
+        assert hits[1]["class"] == "inside", hits
+    for length in (40, 50):
+        delta = -6 * (length - 10) if cut else 6 * length
+        check("width", length, 240 * length + delta)
+    s.close()

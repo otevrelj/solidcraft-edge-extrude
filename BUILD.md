@@ -8,7 +8,7 @@ cargo install wasm-tools --version 1.264.0 --locked
 cargo build --locked --release --target wasm32-unknown-unknown
 python tools/package.py
 wasm-tools validate dist/osazeni/osazeni.wasm
-solidcraft-cli plugin check dist/osazeni-4.0.0.zip
+solidcraft-cli plugin check dist/osazeni-4.0.2.zip
 python tests/geometry.py extrude
 python tests/geometry.py osazeni
 ```

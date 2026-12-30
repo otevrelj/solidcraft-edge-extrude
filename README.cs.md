@@ -6,12 +6,14 @@
 
 Vyber jednu hranu tělesa a vytvoř lem, drážku nebo obdélníkové žebro. Z kružnice vznikne mezikruží, z oblouku výseč a z úsečky obdélník. V historii SolidCraftu zůstane náčrt s vazbou na hranu a vysunutí.
 
+Stáhni si [obrázkový testovací návod](docs/Test-Osazeni-4.0.2.html) a otevři soubor HTML v prohlížeči. Obsahuje 24 kontrol pro obě jazykové verze. Výsledky se ukládají jen v prohlížeči.
+
 ## Instalace
 
-1. Na GitHubu otevři **Releases → Assets** a stáhni **osazeni-4.0.0.zip**. ZIP nerozbaluj. Archiv se zdrojovým kódem je určený pro vývojáře.
-2. V desktopovém SolidCraftu otevři **Nastavení → Moduly → Instalovat modul…** a vyber ZIP. Po vydání první stabilní verze můžeš také použít instalaci z URL veřejného repozitáře.
-3. Zkontroluj oprávnění a potvrď instalaci. Pokud používáš verzi 3.x, nová verze nahradí původní modul `osazeni`. Schval ji přímo v běžícím SolidCraftu.
-4. Na kartě **Model → Moduly** vyber **Osazení z hrany**. Druhé tlačítko **Edge Extrude** spouští tutéž funkci v angličtině. Společná tlačítka dialogu se řídí jazykem aplikace.
+1. Před vydáním si sestav **osazeni-4.0.2.zip** podle [postupu sestavení](BUILD.md). Po vydání ho najdeš na GitHubu v **Releases → Assets**. ZIP nerozbaluj. Archiv se zdrojovým kódem je určený pro vývojáře.
+2. V desktopovém SolidCraftu otevři **Předvolby → Moduly plug-in → Nainstalovat modul plug-in…** a vyber ZIP. Po vydání první stabilní verze můžeš také použít instalaci z URL veřejného repozitáře.
+3. Zkontroluj oprávnění a potvrď instalaci přímo v běžícím SolidCraftu. Pokud už máš modul `osazeni`, zvol **Aktualizovat** a potom **OK**.
+4. Na kartě **Model → Moduly plug-in** vyber **Osazení z hrany**. Druhé tlačítko **Edge Extrude** spouští tutéž funkci v angličtině. Společná tlačítka dialogu se řídí jazykem aplikace.
 
 Otestováno ve Windows pomocí SolidCraft CLI 0.77.0. Modul nepotřebuje Python ani oprávnění k síti nebo souborům.
 
@@ -53,7 +55,7 @@ Počátek určuje geometrie hrany. Místo kliknutí ho neovlivní. U otevřenéh
 
 ## Když náhled nesedí
 
-- **Jiná strana rohu** — vyber přilehlou **Rovinnou stěnu** stejného tělesa. Směr šířky žebra přepneš volbou **Opačná strana úsečky**. Volba **Obrátit vysunutí** mění směr kolmo k náčrtu.
+- **Jiná strana rohu** — vyber přilehlou **Rovinnou stěnu** stejného tělesa. Žebro se orientuje podle vybrané stěny. Přidání směřuje ven a odečtení do tělesa.
 - **Objem se nemění** — profil se při přidávání musí dotýkat tělesa. Při odečítání musí zasahovat do materiálu. Oddělený výsledek doplněk odmítne.
 - **Po aktualizaci chybí oprávnění** — nainstaluj vydaný ZIP znovu přímo v běžícím SolidCraftu a schval aktuální verzi.
 - **Po změně původního tělesa** — projekce sleduje hranu. Když posuneš rovinu náčrtu, rozdělíš hranu nebo ji zkrátíš pod součet mezer, může být nutné osazení vytvořit znovu. Doplněk nepodporuje splajny ani výběr více hran najednou.

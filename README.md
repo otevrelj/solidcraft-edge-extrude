@@ -6,11 +6,13 @@
 
 Pick one solid edge to add a rim, cut a groove or create a strip. A circle produces a ring, an arc produces a sector and a straight edge produces a rectangle. The linked sketch and extrusion stay in the SolidCraft timeline.
 
+Download the [illustrated test checklist in Czech](docs/Test-Osazeni-4.0.2.html) and open the HTML file in a browser. It includes 24 checks for both language versions. Results stay in your browser.
+
 ## Install
 
-1. Download **osazeni-4.0.0.zip** from **Releases → Assets**. Leave it zipped. The source archive is for developers.
+1. Before release, follow the [build instructions](BUILD.md) to create **osazeni-4.0.2.zip**. Once released, download it from **Releases → Assets**. Leave it zipped. The source archive is for developers.
 2. In SolidCraft Desktop, open **Preferences → Plugins → Install plugin…** and choose the ZIP. Alternatively, use **Install from URL…** with the public repository URL after the first stable release.
-3. Review the package and click **Install**. For 3.x users this replaces the previous `osazeni` package. Approve the new version in the running app.
+3. Review the requested permissions in the running app. Choose **Install** for a new installation or **Update** for an existing `osazeni` plugin, then click **OK**.
 4. Open **Model → Plugins → Edge Extrude**. The second command, **Osazení z hrany**, runs the same tool in Czech. The host supplies the surrounding controls in its own language.
 
 Tested with SolidCraft CLI 0.77.0 on Windows. The plugin needs no Python installation, network access or file permissions.
@@ -53,7 +55,7 @@ The start comes from the model edge, not the mouse location. For an open arc, st
 
 ## If the preview looks wrong
 
-- **Wrong side of a corner** — pick the adjacent **Planar face** on the same body, then use **Flip strip side** if the strip points outwards. **Reverse extrusion** changes the direction perpendicular to the sketch.
+- **Wrong side of a corner** — pick the adjacent **Planar face** on the same body. The strip follows that face. Adding extends outwards and cutting goes into the body.
 - **No volume change** — check that the strip or ring touches the body. For cuts the tool must enter the material. The command rejects detached results.
 - **Permission denied after an update** — reinstall the release ZIP in the running app and approve its current manifest.
 - **After editing the base feature** — the projection tracks the source edge. Moving the sketch plane, splitting the edge or making the edge shorter than the end gaps may require recreating the feature. Splines and multiple edges are unsupported.

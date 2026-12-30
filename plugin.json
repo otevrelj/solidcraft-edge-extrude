@@ -1,7 +1,7 @@
 {
   "id": "osazeni",
   "name": "Edge Extrude · Osazení z hrany",
-  "version": "4.0.0",
+  "version": "4.0.2",
   "description": "Add or cut a parametric rim, groove, sector or strip from a solid edge. English and Czech commands.",
   "capabilities": [
     "commands@0.2"
@@ -78,11 +78,6 @@
               "default": 0,
               "unit": "mm"
             },
-            "reverse": {
-              "type": "boolean",
-              "title": "Reverse extrusion",
-              "default": false
-            },
             "face": {
               "type": "array",
               "title": "Planar face (optional)",
@@ -93,11 +88,6 @@
                   "face"
                 ]
               }
-            },
-            "flip": {
-              "type": "boolean",
-              "title": "Flip strip side",
-              "default": false
             },
             "span": {
               "type": "string",
@@ -166,11 +156,6 @@
               "default": 0,
               "unit": "mm"
             },
-            "reverse": {
-              "type": "boolean",
-              "title": "Obrátit vysunutí",
-              "default": false
-            },
             "face": {
               "type": "array",
               "title": "Rovinná stěna (volitelná)",
@@ -181,11 +166,6 @@
                   "face"
                 ]
               }
-            },
-            "flip": {
-              "type": "boolean",
-              "title": "Opačná strana úsečky",
-              "default": false
             },
             "span": {
               "type": "string",

@@ -66,11 +66,13 @@ fn execute(params: &str) -> R<String> {
     let start = vec3(&e["start"])?;
     let o = if line { start } else { vec3(&e["center"])? };
     let x = unit(sub(if line { vec3(&e["end"])? } else { start }, o))?;
+    let mut face_name = None;
     let n = if !p["face"][0].is_null() {
         let f = selected(&p["face"][0])?;
         if f["body"] != *body || f["planar"] != true {
             return Err(bad("Vyberte rovinnou stěnu stejného dílu."));
         }
+        face_name = f["name"].as_str().map(String::from);
         let n = vec3(&f["surface"]["normal"])?;
         if dot(n, x).abs() > 1e-6
             || dot(n, sub(o, vec3(&f["surface"]["point"])?)).abs() > 1e-5
@@ -118,7 +120,35 @@ fn execute(params: &str) -> R<String> {
     let num = |key: &str, val: f64| p[key].as_f64().unwrap_or(val);
     let w = num("width", 2.);
     let h = num("height", 3.);
-    let d = (num("offset", 0.) + w / 2.) * if line && p["flip"] == true { -1. } else { 1. };
+    // Keep x and the sketch normal fixed so span and reverse retain their meaning.
+    // Probe the trimmed face on both sides, independent of edge orientation.
+    let mut side = 1.;
+    if line {
+        if let Some(face) = face_name {
+            let end = vec3(&e["end"])?;
+            let eps = (e["length_mm"].as_f64().unwrap_or(1.) * 0.001).min(0.01);
+            let points: Vec<P> = [eps, -eps, eps * 0.05, -eps * 0.05]
+                .iter()
+                .map(|t| std::array::from_fn(|i| (start[i] + end[i]) * 0.5 + t * y[i]))
+                .collect();
+            let q = run(
+                "inspect.classify_points",
+                json!({"body":body,"face":face,"points":points}),
+            )?;
+            for i in [0usize, 2] {
+                let pos = q["results"][i]["class"] == "on";
+                let neg = q["results"][i + 1]["class"] == "on";
+                if pos != neg {
+                    side = if pos { 1. } else { -1. };
+                    break;
+                }
+            }
+        }
+        if p["flip"] == true {
+            side = -side;
+        }
+    }
+    let d = (num("offset", 0.) + w / 2.) * side;
     let limit = if line {
         e["length_mm"].as_f64().ok_or_else(|| bad("Chybí délka"))?
     } else {
